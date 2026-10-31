@@ -12,12 +12,13 @@ import net.vortexdevelopment.vinject.annotation.Inject;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
+import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
-import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockDropItemEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
@@ -63,11 +64,12 @@ public class RemoteLootListener implements Listener {
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onBlockBreak(BlockBreakEvent event) {
+    public void onBlockDrop(BlockDropItemEvent event) {
         Player player = event.getPlayer();
         Block block = event.getBlock();
         // Creative breaks drop nothing, so there is nothing to send.
-        if (player.getGameMode() == GameMode.CREATIVE || !this.remoteLootManager.isRoutable(block.getType())) {
+        if (player.getGameMode() == GameMode.CREATIVE || event.getItems().isEmpty()
+                || !this.remoteLootManager.isRoutable(event.getBlockState().getType())) {
             return;
         }
 
@@ -77,8 +79,11 @@ public class RemoteLootListener implements Listener {
             return;
         }
 
-        List<ItemStack> drops = new ArrayList<>(block.getDrops(tool, player));
-        event.setDropItems(false);
+        List<ItemStack> drops = new ArrayList<>();
+        for (Item item : event.getItems()) {
+            drops.add(item.getItemStack().clone());
+        }
+        event.getItems().clear();
         this.remoteLootManager.deliver(link, drops, block.getLocation().add(0.5, 0.5, 0.5));
     }
 

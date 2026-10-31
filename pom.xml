@@ -19,7 +19,7 @@
 
     <properties>
         <!-- The one place the version is set; every module inherits it. -->
-        <revision>4.0.1</revision>
+        <revision>5.0.0-SNAPSHOT</revision>
         <java.version>17</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <vinject.version>2.0.3-SNAPSHOT</vinject.version>

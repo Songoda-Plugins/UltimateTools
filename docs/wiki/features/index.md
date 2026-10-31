@@ -36,6 +36,7 @@ Blocks without a preferred tool, such as glass, leave the tool as it is.
 Things to know:
 
 - Drops are calculated the same way as a normal break, so Fortune and Silk Touch apply and a tool that cannot harvest a block yields nothing.
+- Normal block breaks send the actual dropped items, including changes from custom-loot plugins. Drops disabled by an autosell or other plugin are not recreated.
 - If the chest is full, removed, or its world is not loaded, the drops fall where the block was broken or the mob died.
 - The chest can be anywhere. Its chunk is loaded when a delivery arrives.
 - Experience still drops at the block or mob.
@@ -54,7 +55,7 @@ Breaking an ore also breaks every block of that same ore within three blocks in 
 
 ## Rules shared by Blast and Vein Miner
 
-- **Protection:** each extra block is checked with WorldGuard, GriefPrevention, and UltimateClaims when installed. Protected blocks stay in place.
+- **Protection:** the starting block and every extra block are checked through SongodaCore's registered protection hooks. Each extra block also fires a cancellable block-break event for other protection and custom-block plugins. Denied or cancelled extra blocks stay in place.
 - **Durability:** each extra block costs one durability point, with the normal Unbreaking chance. Mining stops before the tool would break. Unbreakable tools take no wear.
 - **Creative mode:** extra blocks are removed without drops or wear.
 - **Remote Loot:** on a linked tool, drops from the extra blocks go to the chest too.

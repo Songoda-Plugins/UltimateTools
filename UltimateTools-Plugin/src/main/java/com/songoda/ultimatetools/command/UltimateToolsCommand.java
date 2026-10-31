@@ -8,6 +8,7 @@ import com.songoda.core.command.annotation.Permission;
 import com.songoda.core.command.annotation.Sender;
 import com.songoda.core.command.annotation.SubCommand;
 import com.songoda.core.command.annotation.TabComplete;
+import com.songoda.core.compatibility.folia.SchedulerUtils;
 import com.songoda.core.text.MiniMessagePlaceholder;
 import com.songoda.core.text.lang.Lang;
 import com.songoda.ultimatetools.UltimateTools;
@@ -62,15 +63,45 @@ public class UltimateToolsCommand {
             return;
         }
 
+        Runnable grant = () -> giveBookToTarget(sender, target, enchant);
+        if (SchedulerUtils.isOwnedByCurrentRegion(target)) {
+            grant.run();
+        } else {
+            SchedulerUtils.runEntityTask(this.plugin, target, grant,
+                    () -> sendFeedback(sender, "Command.Give Book.Player Not Found"));
+        }
+    }
+
+    private void giveBookToTarget(CommandSender sender, Player target, ToolEnchant enchant) {
+        if (!target.isOnline()) {
+            sendFeedback(sender, "Command.Give Book.Player Not Found");
+            return;
+        }
+
         ItemStack book = this.enchantManager.createBook(enchant);
         // Overflow drops at the target's feet instead of being lost.
         for (ItemStack leftover : target.getInventory().addItem(book).values()) {
             target.getWorld().dropItemNaturally(target.getLocation(), leftover);
         }
 
-        Lang.send(sender, "Command.Give Book.Given",
+        sendFeedback(sender, "Command.Give Book.Given",
                 new MiniMessagePlaceholder("enchant", enchant.getDisplayName()),
                 new MiniMessagePlaceholder("player", target.getName()));
+    }
+
+    private void sendFeedback(CommandSender sender, String key, MiniMessagePlaceholder... placeholders) {
+        Runnable feedback = () -> Lang.send(sender, key, placeholders);
+        if (sender instanceof Player player) {
+            if (SchedulerUtils.isOwnedByCurrentRegion(player)) {
+                feedback.run();
+            } else {
+                SchedulerUtils.runEntityTask(this.plugin, player, feedback, () -> {});
+            }
+        } else if (SchedulerUtils.isFolia()) {
+            SchedulerUtils.runTask(this.plugin, feedback);
+        } else {
+            feedback.run();
+        }
     }
 
     @TabComplete(param = "enchant")

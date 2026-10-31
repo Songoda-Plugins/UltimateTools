@@ -1,15 +1,11 @@
 package com.songoda.ultimatetools.manager;
 
 import com.songoda.ultimatetools.api.UltimateToolsApi;
-import com.songoda.ultimatetools.api.enchant.ToolEnchant;
 import com.songoda.ultimatetools.api.enchant.ToolType;
-import com.songoda.ultimatetools.api.manager.EnchantManager;
 import com.songoda.ultimatetools.enchant.EnchantIds;
 import com.songoda.ultimatetools.utils.ChestLink;
 import com.songoda.ultimatetools.utils.LegacyNbtReader;
 import com.songoda.ultimatetools.utils.ToolGlow;
-import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
-import net.vortexdevelopment.vinject.annotation.Inject;
 import net.vortexdevelopment.vinject.annotation.component.Component;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
@@ -34,9 +30,6 @@ public class LegacyItemConverter {
 
     private static final String LEGACY_ENCHANTS_TAG = "UTE";
     private static final String LEGACY_REMOTE_LOOT_TAG = "RLL";
-
-    @Inject
-    private EnchantManager enchantManager;
 
     /**
      * Converts an item if it still uses the legacy format.
@@ -77,8 +70,7 @@ public class LegacyItemConverter {
     }
 
     /**
-     * Cheap pre-check so plain items are never serialized: legacy items are tools or books without
-     * current item data whose lore names one of the enchants.
+     * Skips unsupported item types and items already using current data before inspecting legacy NBT.
      */
     private boolean mayBeLegacy(@Nullable ItemStack item) {
         if (item == null || !item.hasItemMeta()
@@ -87,20 +79,6 @@ public class LegacyItemConverter {
         }
 
         ItemMeta meta = item.getItemMeta();
-        if (!meta.hasLore()
-                || meta.getPersistentDataContainer().has(UltimateToolsApi.getENCHANTS_KEY(), PersistentDataType.STRING)) {
-            return false;
-        }
-
-        // Fully qualified: the simple name collides with VInject's @Component.
-        for (net.kyori.adventure.text.Component line : meta.lore()) {
-            String text = PlainTextComponentSerializer.plainText().serialize(line).trim();
-            for (ToolEnchant enchant : this.enchantManager.getEnchants()) {
-                if (text.equalsIgnoreCase(enchant.getDisplayName())) {
-                    return true;
-                }
-            }
-        }
-        return false;
+        return !meta.getPersistentDataContainer().has(UltimateToolsApi.getENCHANTS_KEY(), PersistentDataType.STRING);
     }
 }

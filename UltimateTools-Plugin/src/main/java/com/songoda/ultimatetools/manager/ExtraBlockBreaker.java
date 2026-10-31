@@ -7,6 +7,7 @@ import com.songoda.ultimatetools.utils.ChestLink;
 import com.songoda.ultimatetools.utils.ToolWear;
 import net.vortexdevelopment.vinject.annotation.Inject;
 import net.vortexdevelopment.vinject.annotation.component.Component;
+import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -14,6 +15,7 @@ import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
+import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -34,6 +36,8 @@ import java.util.function.Predicate;
  */
 @Component
 public class ExtraBlockBreaker {
+
+    private final ThreadLocal<Boolean> breakingExtraBlocks = ThreadLocal.withInitial(() -> false);
 
     @Inject
     private RemoteLootManager remoteLootManager;
@@ -60,6 +64,27 @@ public class ExtraBlockBreaker {
                          int centerZ,
                          int radius,
                          @NotNull Predicate<Block> shouldBreak) {
+        if (this.breakingExtraBlocks.get()
+                || !SongodaPlugin.getInstance().getHookRegistry().canBreak(player, origin.getLocation())) {
+            return 0;
+        }
+
+        this.breakingExtraBlocks.set(true);
+        try {
+            return breakCubeBlocks(player, tool, origin, centerX, centerY, centerZ, radius, shouldBreak);
+        } finally {
+            this.breakingExtraBlocks.remove();
+        }
+    }
+
+    private int breakCubeBlocks(Player player,
+                               ItemStack tool,
+                               Block origin,
+                               int centerX,
+                               int centerY,
+                               int centerZ,
+                               int radius,
+                               Predicate<Block> shouldBreak) {
         boolean creative = player.getGameMode() == GameMode.CREATIVE;
         ItemMeta meta = tool.getItemMeta();
         boolean takesWear = !creative && meta instanceof Damageable && !meta.isUnbreakable();
@@ -96,7 +121,14 @@ public class ExtraBlockBreaker {
                         continue;
                     }
 
-                    if (creative) {
+                    Material type = block.getType();
+                    BlockBreakEvent breakEvent = new BlockBreakEvent(block, player);
+                    Bukkit.getPluginManager().callEvent(breakEvent);
+                    if (breakEvent.isCancelled() || block.getType() != type) {
+                        continue;
+                    }
+
+                    if (creative || !breakEvent.isDropItems()) {
                         block.setType(Material.AIR);
                     } else if (link != null && this.remoteLootManager.isRoutable(block.getType())) {
                         routedDrops.addAll(block.getDrops(tool, player));
