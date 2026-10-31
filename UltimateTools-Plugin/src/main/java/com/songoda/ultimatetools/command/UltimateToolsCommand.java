@@ -1,0 +1,100 @@
+package com.songoda.ultimatetools.command;
+
+import com.songoda.core.command.annotation.BaseCommand;
+import com.songoda.core.command.annotation.Command;
+import com.songoda.core.command.annotation.Current;
+import com.songoda.core.command.annotation.Param;
+import com.songoda.core.command.annotation.Permission;
+import com.songoda.core.command.annotation.Sender;
+import com.songoda.core.command.annotation.SubCommand;
+import com.songoda.core.command.annotation.TabComplete;
+import com.songoda.core.text.MiniMessagePlaceholder;
+import com.songoda.core.text.lang.Lang;
+import com.songoda.ultimatetools.UltimateTools;
+import com.songoda.ultimatetools.api.enchant.ToolEnchant;
+import com.songoda.ultimatetools.api.manager.EnchantManager;
+import net.vortexdevelopment.vinject.annotation.Inject;
+import org.bukkit.Bukkit;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+
+import java.util.List;
+import java.util.Locale;
+
+/**
+ * Main command handler for /ultimatetools (/uto).
+ */
+@Command(value = "ultimatetools", aliases = {"uto"})
+public class UltimateToolsCommand {
+
+    @Inject
+    private EnchantManager enchantManager;
+
+    @Inject
+    private UltimateTools plugin;
+
+    @BaseCommand
+    public void baseCommand(@Sender CommandSender sender) {
+        Lang.send(sender, "Command.Help.Header");
+        Lang.send(sender, "Command.Help.Give Book");
+        Lang.send(sender, "Command.Help.Reload");
+    }
+
+    @SubCommand("givebook {enchant}")
+    @Permission("ultimatetools.givebook")
+    public void giveBook(@Sender Player player, @Param("enchant") String enchantId) {
+        giveBook(player, enchantId, player);
+    }
+
+    @SubCommand("givebook {enchant} {player}")
+    @Permission("ultimatetools.givebook")
+    public void giveBook(@Sender CommandSender sender, @Param("enchant") String enchantId, @Param("player") Player target) {
+        // The player resolver passes null when nobody online has that name.
+        if (target == null) {
+            Lang.send(sender, "Command.Give Book.Player Not Found");
+            return;
+        }
+
+        ToolEnchant enchant = this.enchantManager.getEnchant(enchantId);
+        if (enchant == null) {
+            Lang.send(sender, "Command.Give Book.Unknown Enchant", new MiniMessagePlaceholder("enchant", enchantId));
+            return;
+        }
+
+        ItemStack book = this.enchantManager.createBook(enchant);
+        // Overflow drops at the target's feet instead of being lost.
+        for (ItemStack leftover : target.getInventory().addItem(book).values()) {
+            target.getWorld().dropItemNaturally(target.getLocation(), leftover);
+        }
+
+        Lang.send(sender, "Command.Give Book.Given",
+                new MiniMessagePlaceholder("enchant", enchant.getDisplayName()),
+                new MiniMessagePlaceholder("player", target.getName()));
+    }
+
+    @TabComplete(param = "enchant")
+    public List<String> completeEnchants(@Current String current) {
+        String prefix = current.toUpperCase(Locale.ROOT);
+        return this.enchantManager.getEnchants().stream()
+                .map(ToolEnchant::getId)
+                .filter(id -> id.startsWith(prefix))
+                .toList();
+    }
+
+    @TabComplete(param = "player")
+    public List<String> completePlayers(@Current String current) {
+        String prefix = current.toLowerCase(Locale.ROOT);
+        return Bukkit.getOnlinePlayers().stream()
+                .map(Player::getName)
+                .filter(name -> name.toLowerCase(Locale.ROOT).startsWith(prefix))
+                .toList();
+    }
+
+    @SubCommand("reload")
+    @Permission("ultimatetools.reload")
+    public void reload(@Sender CommandSender sender) {
+        this.plugin.runReloadHooks();
+        Lang.send(sender, "Command.Reload.Reloaded");
+    }
+}

@@ -1,0 +1,25 @@
+Custom Placeholders:
+  prefix: "<bold><gradient:#E58D14:#EEB842>UltimateTools</gradient></bold> <dark_gray>| "
+
+Command:
+  Help:
+    Header: "<prefix> <gold>Available Commands:"
+    Give Book: "  <yellow>/uto givebook <enchant> [player] <dark_gray>- <gray>Give an enchant book"
+    Reload: "  <yellow>/uto reload <dark_gray>- <gray>Reload configuration and locale"
+  Give Book:
+    Given: "<prefix> <gray>Given a <green><enchant><gray> book to <green><player><gray>."
+    Unknown Enchant: "<prefix> <red>The enchant <enchant> does not exist."
+    Player Not Found: "<prefix> <red>That player does not exist, or is not online."
+  Reload:
+    Reloaded: "<prefix> <green>Configuration and locale files have been reloaded."
+
+Event:
+  Apply:
+    Creative: "<prefix> <red>Enchant books can't be applied in Creative mode. Switch to Survival to enchant this tool."
+  Remote Loot:
+    Link: "<prefix> <green>You linked your tool with this chest."
+    Unlink: "<prefix> <green>You unlinked your tool with this chest."
+
+Item:
+  Book Name: "<!italic><yellow>Enchanted Book"
+  Enchant Lore: "<!italic><gray><enchant>"

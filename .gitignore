@@ -1,0 +1,11 @@
+target/
+.flattened-pom.xml
+dependency-reduced-pom.xml
+
+/.idea/
+/*.iml
+
+/.settings/
+/.classpath
+/.project
+

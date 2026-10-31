@@ -1,0 +1,14 @@
+# Block blacklists for the tool enchants.
+Main:
+  # Blocks that shouldn't work with Remote Loot tools. Put blocks in here that other plugins use to store data with.
+  Sync Touch Blacklist:
+    - CHEST
+    - FURNACE
+    - HOPPER
+  # Blocks that shouldn't be broken by Blast tools. Put blocks in here that other plugins use to store data with.
+  Blast Blacklist:
+    - END_PORTAL
+    - END_PORTAL_FRAME
+    - HOPPER
+    - CHEST
+    - FURNACE
