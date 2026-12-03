@@ -1,20 +1,20 @@
 ---
-title: "Configuration"
-description: "Reference for UltimateTools config.yml and lang.yml."
-order: 0
-hidden: false
+title: Configuration
+description: Configure UltimateTools Minecraft Remote Loot and Blast block blacklists in config.yml.
+order: 1
 categoryOrder: 3
 ---
 
-# Configuration
+# UltimateTools configuration
 
-UltimateTools reads its settings from <Text color="#38bdf8"><code>plugins/UltimateTools/config.yml</code></Text>. Keep setting names, spaces, and capitalization exactly as shown.
+UltimateTools stores its operator settings in `plugins/UltimateTools/config.yml`. The current configuration contains two material blacklists under `Main`.
 
-<Callout variant="info">
-  You can edit the config while the server is stopped, then start it again. On a running server, use <Text color="#fbbf24"><code>/uto reload</code></Text>.
-</Callout>
+| YAML key | Default blocks | Used by |
+| --- | --- | --- |
+| `Main.Sync Touch Blacklist` | `CHEST`, `FURNACE`, `HOPPER` | Prevents Remote Loot from operating on blocks used for stored data. |
+| `Main.Blast Blacklist` | `END_PORTAL`, `END_PORTAL_FRAME`, `HOPPER`, `CHEST`, `FURNACE` | Prevents Blast from breaking these blocks. |
 
-## Shipped defaults
+Example:
 
 ```yaml
 Main:
@@ -30,21 +30,6 @@ Main:
     - FURNACE
 ```
 
-| Setting | Effect |
-| --- | --- |
-| <Text color="#38bdf8"><code>Main.Sync Touch Blacklist</code></Text> | Blocks whose drops are never sent to a Remote Loot chest. They drop normally. |
-| <Text color="#38bdf8"><code>Main.Blast Blacklist</code></Text> | Blocks a Blast tool never breaks as part of its cube. |
+Use Bukkit material names. Invalid names are skipped and written to the server log when configuration loads. Add blocks from storage or protection plugins if those blocks should not be handled by Remote Loot or Blast.
 
-Both lists take Minecraft block names such as <Text color="#8b5cf6"><code>SPAWNER</code></Text>. Add blocks that other plugins store data in, so that data is not lost. An unknown name is skipped with a warning in the console.
-
-## Messages
-
-All messages are in <Text color="#38bdf8"><code>plugins/UltimateTools/lang.yml</code></Text> and use MiniMessage formatting. The file also holds the enchant book name and the lore line added to enchanted tools:
-
-```yaml
-Item:
-  Book Name: "<!italic><yellow>Enchanted Book"
-  Enchant Lore: "<!italic><gray><enchant>"
-```
-
-Changing these affects books and tools enchanted afterwards. Existing items keep their text.
+Run `/ultimatetools reload` with `ultimatetools.reload`, or restart the server, after changing the file.

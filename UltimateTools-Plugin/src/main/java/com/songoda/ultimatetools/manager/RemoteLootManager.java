@@ -10,6 +10,7 @@ import com.songoda.ultimatetools.utils.ChestLink;
 import net.vortexdevelopment.vinject.annotation.Inject;
 import net.vortexdevelopment.vinject.annotation.component.Component;
 import org.bukkit.Bukkit;
+import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Tag;
@@ -27,6 +28,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 /**
  * Service linking Remote Loot tools to chests and delivering drops into the linked chest.
@@ -98,7 +100,7 @@ public class RemoteLootManager {
 
     /**
      * Puts drops into a linked chest, loading its chunk if needed.
-     * Anything that does not fit, or cannot be delivered because the chest is gone, drops at the fallback location.
+     * Anything that does not fit or cannot reach the linked chest drops at the fallback location.
      *
      * @param link     The linked chest
      * @param drops    The items to deliver
@@ -126,14 +128,26 @@ public class RemoteLootManager {
 
         // The chest is usually far from where the player mines, so its chunk is loaded off-thread
         // and the deposit runs on the region that owns it.
-        world.getChunkAtAsync(chunkX, chunkZ).thenAccept(chunk ->
+        afterChunkLoad(world.getChunkAtAsync(chunkX, chunkZ), () ->
                 SchedulerUtils.runLocationTask(this.plugin, chest, () -> {
                     if (!world.isChunkLoaded(chunkX, chunkZ)) {
                         dropAt(fallback, items);
                         return;
                     }
                     dropAt(fallback, deposit(chest.getBlock(), items));
-                }));
+                }), () -> dropAt(fallback, items));
+    }
+
+    static CompletableFuture<Void> afterChunkLoad(CompletableFuture<Chunk> chunkLoad, Runnable loaded, Runnable unavailable) {
+        return chunkLoad.handle((chunk, failure) -> {
+            // Recover only before the destination task can put any items into the chest.
+            if (failure != null || chunk == null) {
+                unavailable.run();
+            } else {
+                loaded.run();
+            }
+            return null;
+        });
     }
 
     private List<ItemStack> deposit(Block block, List<ItemStack> items) {

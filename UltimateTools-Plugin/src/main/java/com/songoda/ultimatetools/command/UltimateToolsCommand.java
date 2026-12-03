@@ -7,6 +7,7 @@ import com.songoda.core.command.annotation.Param;
 import com.songoda.core.command.annotation.Permission;
 import com.songoda.core.command.annotation.Sender;
 import com.songoda.core.command.annotation.SubCommand;
+import com.songoda.core.command.annotation.TabArgs;
 import com.songoda.core.command.annotation.TabComplete;
 import com.songoda.core.compatibility.folia.SchedulerUtils;
 import com.songoda.core.text.MiniMessagePlaceholder;
@@ -14,6 +15,7 @@ import com.songoda.core.text.lang.Lang;
 import com.songoda.ultimatetools.UltimateTools;
 import com.songoda.ultimatetools.api.enchant.ToolEnchant;
 import com.songoda.ultimatetools.api.manager.EnchantManager;
+import com.songoda.ultimatetools.enchant.EnchantIds;
 import net.vortexdevelopment.vinject.annotation.Inject;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
@@ -38,8 +40,12 @@ public class UltimateToolsCommand {
     @BaseCommand
     public void baseCommand(@Sender CommandSender sender) {
         Lang.send(sender, "Command.Help.Header");
-        Lang.send(sender, "Command.Help.Give Book");
-        Lang.send(sender, "Command.Help.Reload");
+        if (sender.hasPermission("ultimatetools.givebook")) {
+            Lang.send(sender, "Command.Help.Give Book");
+        }
+        if (sender.hasPermission("ultimatetools.reload")) {
+            Lang.send(sender, "Command.Help.Reload");
+        }
     }
 
     @SubCommand("givebook {enchant}")
@@ -106,15 +112,20 @@ public class UltimateToolsCommand {
 
     @TabComplete(param = "enchant")
     public List<String> completeEnchants(@Current String current) {
-        String prefix = current.toUpperCase(Locale.ROOT);
+        String prefix = EnchantIds.normalize(current);
         return this.enchantManager.getEnchants().stream()
-                .map(ToolEnchant::getId)
+                .map(enchant -> EnchantIds.normalize(enchant.getId()))
                 .filter(id -> id.startsWith(prefix))
+                .sorted()
                 .toList();
     }
 
     @TabComplete(param = "player")
-    public List<String> completePlayers(@Current String current) {
+    public List<String> completePlayers(@TabArgs String[] args, @Current String current) {
+        if (args.length != 3 || this.enchantManager.getEnchant(args[1]) == null) {
+            return List.of();
+        }
+
         String prefix = current.toLowerCase(Locale.ROOT);
         return Bukkit.getOnlinePlayers().stream()
                 .map(Player::getName)

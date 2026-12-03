@@ -1,24 +1,19 @@
 ---
-title: "UltimateTools Wiki"
-description: "Installation, tool enchants, configuration, commands, and the developer API for UltimateTools."
+title: UltimateTools Wiki
+description: Install, configure, and use UltimateTools Minecraft enchantments for automatic tool switching, remote loot, area breaking, and vein mining.
 order: 0
-hidden: false
 ---
 
-# UltimateTools Wiki
+# UltimateTools documentation
 
-UltimateTools adds custom enchants to pickaxes, axes, shovels, and swords. Enchants come as books that players drop onto a tool in their inventory. Use the guides below to install it, learn what each enchant does, or connect another plugin to its API.
+UltimateTools adds four enchantments to supported tools: Multi Tool, Remote Loot, Blast, and Vein Miner. Enchantment books can be granted by command and applied by clicking a book onto a compatible tool in an inventory.
 
-## Find the right guide
+## Start here
 
-| I want to... | Start here |
-| --- | --- |
-| Install UltimateTools and enchant my first tool | [Getting started](getting-started/index.md) |
-| Understand what each enchant does | [Enchants](features/index.md) |
-| Change the block blacklists | [Configuration](configuration/index.md) |
-| Give enchant books or set up permissions | [Commands and permissions](getting-started/commands-permissions.md) |
-| Connect another plugin to enchants or events | [Developer API](developers/index.md) |
+- [Getting started](getting-started/index.md) covers installation and the first enchanted tool.
+- [Commands and permissions](getting-started/commands-and-permissions.md) lists book and reload commands.
+- [Built-in enchantments](features/built-in-enchantments.md) explains each ability and applicable tools.
+- [Configuration](configuration/index.md) documents the block blacklists in `config.yml`.
+- [Troubleshooting](troubleshooting/index.md) covers book application and protected blocks.
 
-<Hint>
-  New to the plugin? Start with [Getting started](getting-started/index.md), then read the enchant guide.
-</Hint>
+Check the [UltimateTools marketplace page](https://songoda-reborn.com/plugins/ultimatetools) for current downloads, supported Minecraft versions, server types, and release history.

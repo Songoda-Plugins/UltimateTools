@@ -37,7 +37,7 @@ Things to know:
 
 - Drops are calculated the same way as a normal break, so Fortune and Silk Touch apply and a tool that cannot harvest a block yields nothing.
 - Normal block breaks send the actual dropped items, including changes from custom-loot plugins. Drops disabled by an autosell or other plugin are not recreated.
-- If the chest is full, removed, or its world is not loaded, the drops fall where the block was broken or the mob died.
+- If the chest is full, removed, or its chunk cannot be loaded, undelivered drops fall where the block was broken or the mob died.
 - The chest can be anywhere. Its chunk is loaded when a delivery arrives.
 - Experience still drops at the block or mob.
 - Chests, shulker boxes, spawners, and the blocks in <Text color="#38bdf8"><code>Sync Touch Blacklist</code></Text> keep their normal drops.

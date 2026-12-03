@@ -1,41 +1,33 @@
 ---
-title: "Getting started"
-description: "Install UltimateTools, give an enchant book, and apply it to a tool."
-order: 0
-hidden: false
+title: Getting Started
+description: Install UltimateTools and apply your first Minecraft tool enchantment book.
+order: 1
 categoryOrder: 1
 ---
 
-# Getting started
+# Install UltimateTools
 
-UltimateTools works on Paper and Folia for Minecraft 1.20.5 and newer. Download the current jar from the [Songoda Reborn plugin page](https://songoda-reborn.com/plugins/ultimatetools).
+1. Check the supported Minecraft versions and server types for the selected release on the [UltimateTools marketplace page](https://songoda-reborn.com/plugins/ultimatetools).
+2. Download the release JAR and place it in the server's `plugins` directory.
+3. Start the server and confirm UltimateTools loads successfully.
+4. Review `plugins/UltimateTools/config.yml` and adjust the block blacklists before distributing enchanted tools.
 
-## Install the plugin
+UltimateTools supports Folia in the current plugin manifest. Its optional integrations include ProtocolLib, PlaceholderAPI, WorldGuard, GriefPrevention, and UltimateClaims; availability depends on the installed plugin versions.
 
-1. Stop the server.
-2. Put the UltimateTools jar in the server's <Text color="#38bdf8"><code>plugins</code></Text> folder.
-3. Start the server and let the plugin create its configuration files.
-4. Edit <Text color="#38bdf8"><code>plugins/UltimateTools/config.yml</code></Text>, then restart or run <Text color="#fbbf24"><code>/uto reload</code></Text> after changing settings.
+## Give and apply an enchantment book
 
-## Enchant your first tool
+An administrator with `ultimatetools.givebook` can give an enchantment book with:
 
-1. Run <Text color="#fbbf24"><code>/uto givebook VEIN_MINER</code></Text> to get an enchant book.
-2. Open your inventory and pick the book up with the cursor.
-3. Click a pickaxe with the book. The enchant name is added to the pickaxe's lore and the book is used up.
-4. Break an ore with the pickaxe.
+```text
+/ultimatetools givebook MULTI_TOOL
+```
 
-A book is only used up when it adds something. If the tool already has the enchant, or the enchant does not fit that tool type, the book stays on your cursor.
+The command also accepts a player name:
 
-<Callout variant="success">
-**Upgrading from UltimateTools 3 or older? Enchanted tools and books keep working.** UltimateTools converts an old item the first time a player holds, picks up, or clicks it. Remote Loot tools stay linked to their chest.
-</Callout>
+```text
+/ultimatetools givebook VEIN_MINER Alex
+```
 
-## Next steps
+In a normal inventory, place the enchanted book on the cursor and click a compatible tool. UltimateTools consumes one book when it applies an enchantment. The current handler does not apply these books from the Creative inventory.
 
-1. Read the [enchant guide](../features/index.md) to see which tools each enchant fits.
-2. Use [commands and permissions](commands-permissions.md) to control who can give books.
-3. Adjust the block blacklists in the [configuration guide](../configuration/index.md).
-
-## Why does my enchant book not apply?
-
-Each enchant only fits certain tool types, and a Multi Tool changes type as it is used. Drop the book onto the tool while it has a fitting type. Books cannot be applied in the Creative mode inventory; UltimateTools tells you so in chat when you try.
+See [built-in enchantments](../features/built-in-enchantments.md) for compatible tool types and effects.
