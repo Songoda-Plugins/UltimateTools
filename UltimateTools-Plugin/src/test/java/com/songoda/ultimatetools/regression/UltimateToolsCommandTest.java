@@ -70,7 +70,7 @@ class UltimateToolsCommandTest {
 
     @Test
     void anInvalidEnchantDoesNotSuggestPlayerTargets() {
-        assertTrue(this.command.completePlayers(new String[]{"givebook", "unknown", ""}, "").isEmpty());
+        assertTrue(this.command.completePlayers(null, new String[]{"givebook", "unknown", ""}, "").isEmpty());
     }
 
     @Test

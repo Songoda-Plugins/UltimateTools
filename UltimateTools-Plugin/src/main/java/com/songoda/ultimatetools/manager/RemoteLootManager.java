@@ -157,6 +157,10 @@ public class RemoteLootManager {
 
         // On Folia the other half of a double chest can belong to another region, so only this half is filled.
         Inventory inventory = SchedulerUtils.isFolia() ? chest.getBlockInventory() : chest.getInventory();
+        return deposit(inventory, items);
+    }
+
+    static List<ItemStack> deposit(Inventory inventory, List<ItemStack> items) {
         List<ItemStack> leftover = new ArrayList<>();
         for (ItemStack item : items) {
             leftover.addAll(inventory.addItem(item).values());

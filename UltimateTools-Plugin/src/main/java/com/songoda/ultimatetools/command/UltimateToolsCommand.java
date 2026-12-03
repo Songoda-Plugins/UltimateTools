@@ -51,13 +51,20 @@ public class UltimateToolsCommand {
     @SubCommand("givebook {enchant}")
     @Permission("ultimatetools.givebook")
     public void giveBook(@Sender Player player, @Param("enchant") String enchantId) {
-        giveBook(player, enchantId, player);
+        grantBook(player, enchantId, player);
     }
 
     @SubCommand("givebook {enchant} {player}")
     @Permission("ultimatetools.givebook")
-    public void giveBook(@Sender CommandSender sender, @Param("enchant") String enchantId, @Param("player") Player target) {
-        // The player resolver passes null when nobody online has that name.
+    public void giveBook(@Sender CommandSender sender, @Param("enchant") String enchantId, @Param("player") String playerName) {
+        Player target = Bukkit.getPlayerExact(playerName);
+        if (sender instanceof Player viewer && target != null && !viewer.canSee(target)) {
+            target = null;
+        }
+        grantBook(sender, enchantId, target);
+    }
+
+    private void grantBook(CommandSender sender, String enchantId, Player target) {
         if (target == null) {
             Lang.send(sender, "Command.Give Book.Player Not Found");
             return;
@@ -121,13 +128,14 @@ public class UltimateToolsCommand {
     }
 
     @TabComplete(param = "player")
-    public List<String> completePlayers(@TabArgs String[] args, @Current String current) {
+    public List<String> completePlayers(@Sender CommandSender sender, @TabArgs String[] args, @Current String current) {
         if (args.length != 3 || this.enchantManager.getEnchant(args[1]) == null) {
             return List.of();
         }
 
         String prefix = current.toLowerCase(Locale.ROOT);
         return Bukkit.getOnlinePlayers().stream()
+                .filter(target -> !(sender instanceof Player viewer) || viewer.canSee(target))
                 .map(Player::getName)
                 .filter(name -> name.toLowerCase(Locale.ROOT).startsWith(prefix))
                 .toList();

@@ -1,11 +1,14 @@
 package com.songoda.ultimatetools.manager;
 
 import org.bukkit.Chunk;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Proxy;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashMap;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 
@@ -72,6 +75,31 @@ class RemoteLootManagerTest {
 
         assertSame(failure, assertThrows(CompletionException.class, delivery::join).getCause());
         assertEquals(List.of("chest"), routes);
+    }
+
+    @Test
+    void onlyInventoryOverflowIsReturnedForFallback() {
+        ItemStack first = new ItemStack() {};
+        ItemStack second = new ItemStack() {};
+        ItemStack remainder = new ItemStack() {};
+        List<ItemStack> attempted = new ArrayList<>();
+        Inventory chest = (Inventory) Proxy.newProxyInstance(Inventory.class.getClassLoader(),
+                new Class<?>[]{Inventory.class}, (proxy, method, args) -> {
+                    assertEquals("addItem", method.getName());
+                    ItemStack stack = ((ItemStack[]) args[0])[0];
+                    attempted.add(stack);
+                    HashMap<Integer, ItemStack> overflow = new HashMap<>();
+                    if (stack == second) {
+                        overflow.put(0, remainder);
+                    }
+                    return overflow;
+                });
+        List<ItemStack> leftovers = RemoteLootManager.deposit(chest, List.of(first, second));
+        assertEquals(2, attempted.size());
+        assertSame(first, attempted.get(0));
+        assertSame(second, attempted.get(1));
+        assertEquals(1, leftovers.size());
+        assertSame(remainder, leftovers.get(0));
     }
 
     private static Chunk loadedChunk() {
