@@ -1,33 +1,30 @@
 ---
-title: Getting Started
-description: Install UltimateTools and apply your first Minecraft tool enchantment book.
-order: 1
+title: "Getting Started"
+description: "Install UltimateTools and apply your first enchantment book."
+order: 0
 categoryOrder: 1
 ---
 
 # Install UltimateTools
 
-1. Check the supported Minecraft versions and server types for the selected release on the [UltimateTools marketplace page](https://songoda-reborn.com/plugins/ultimatetools).
-2. Download the release JAR and place it in the server's `plugins` directory.
-3. Start the server and confirm UltimateTools loads successfully.
-4. Review `plugins/UltimateTools/config.yml` and adjust the block blacklists before distributing enchanted tools.
+1. Check the Minecraft versions and server types for the release you want on the [UltimateTools marketplace page](https://songoda-reborn.com/plugins/ultimatetools).
+2. Put the release JAR in your server's `plugins` folder, start the server, and check that UltimateTools loads.
+3. Review the [block blacklists](../configuration/index.md) before handing out books.
 
-UltimateTools supports Folia in the current plugin manifest. Its optional integrations include ProtocolLib, PlaceholderAPI, WorldGuard, GriefPrevention, and UltimateClaims; availability depends on the installed plugin versions.
+The v5 release has been startup-tested on Paper 1.21.11, Folia 26.1.2, and Purpur 26.3. On older servers, use a compatible legacy release rather than replacing it with v5.
 
-## Give and apply an enchantment book
+## Try a book
 
-An administrator with `ultimatetools.givebook` can give an enchantment book with:
-
-```text
-/ultimatetools givebook MULTI_TOOL
-```
-
-The command also accepts a player name:
+In game, run this with `ultimatetools.givebook`:
 
 ```text
-/ultimatetools givebook VEIN_MINER Alex
+/uto givebook MULTI_TOOL
 ```
 
-In a normal inventory, place the enchanted book on the cursor and click a compatible tool. UltimateTools consumes one book when it applies an enchantment. The current handler does not apply these books from the Creative inventory.
+Pick up the book with your cursor, then click a compatible tool in your normal inventory. A successful application uses one book. Creative inventory clicks don't apply books.
 
-See [built-in enchantments](../features/built-in-enchantments.md) for compatible tool types and effects.
+See [book IDs and compatible tools](../features/built-in-enchantments.md) or [give a book to another player](commands-and-permissions.md).
+
+## Upgrading from an older UltimateTools build
+
+Back up your server first. Existing enchanted tools and books update as players join, pick up old items, or use them in their inventory. Try an old tool and its chest link before rolling the update out to everyone.

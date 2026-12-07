@@ -1,16 +1,18 @@
 ---
 title: "Developer API"
 description: "Add UltimateTools to a plugin, read and apply tool enchants, and listen for enchant events."
-order: 5
+order: 0
 hidden: false
 categoryOrder: 4
 ---
 
 # Developer API
 
-Use the UltimateTools API to check which enchants an item has, apply enchants, create books, and react when a player enchants a tool. The API is published as its own Maven artifact. UltimateTools must also be installed on the server.
+Use the UltimateTools API to check which enchants an item has, apply enchants, create books, and react when a player enchants a tool. Compile against the separate API artifact and install UltimateTools on the server.
 
 ## Maven repository and dependency
+
+Set `ultimateToolsApiVersion` to the published API version matching the UltimateTools build you target.
 
 ```xml
 <repositories>
@@ -24,7 +26,7 @@ Use the UltimateTools API to check which enchants an item has, apply enchants, c
     <dependency>
         <groupId>com.songoda</groupId>
         <artifactId>UltimateTools-API</artifactId>
-        <version>4.0.1</version>
+        <version>${ultimateToolsApiVersion}</version>
         <scope>provided</scope>
     </dependency>
 </dependencies>

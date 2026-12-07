@@ -3,5 +3,7 @@ version: ${project.version}
 main: com.songoda.ultimatetools.UltimateTools
 api-version: '1.20.5'
 folia-supported: true
+supported-platforms: [PAPER, PURPUR, FOLIA]
+minecraft-versions: '1.21.11,26.1.2,26.3'
 author: Songoda
 softdepend: [ProtocolLib, PlaceholderAPI, WorldGuard, GriefPrevention, UltimateClaims]

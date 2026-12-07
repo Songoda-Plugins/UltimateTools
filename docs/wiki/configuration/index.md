@@ -1,13 +1,13 @@
 ---
-title: Configuration
-description: Configure UltimateTools Minecraft Remote Loot and Blast block blacklists in config.yml.
-order: 1
+title: "Configuration"
+description: "Set separate block blacklists for Remote Loot and Blast."
+order: 0
 categoryOrder: 3
 ---
 
 # UltimateTools configuration
 
-UltimateTools stores its operator settings in `plugins/UltimateTools/config.yml`. The current configuration contains two material blacklists under `Main`.
+Open `plugins/UltimateTools/config.yml` and look under `Main`.
 
 | YAML key | Default blocks | Used by |
 | --- | --- | --- |

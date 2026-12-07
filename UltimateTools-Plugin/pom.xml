@@ -73,7 +73,7 @@
                 <version>3.6.0</version>
                 <dependencies>
                     <dependency>
-                        <groupId>net.vortexdevelopment</groupId>
+                        <groupId>com.songoda</groupId>
                         <artifactId>MavenYamlTransformer</artifactId>
                         <version>${maven.yaml.transformer.version}</version>
                     </dependency>
@@ -89,7 +89,7 @@
                             <shadedArtifactAttached>false</shadedArtifactAttached>
                             <minimizeJar>false</minimizeJar>
                             <transformers>
-                                <transformer implementation="net.vortexdevelopment.MavenYamlTransformer">
+                                <transformer implementation="com.songoda.maven.MavenYamlTransformer">
                                     <paths>
                                         <path>plugin.yml</path>
                                     </paths>

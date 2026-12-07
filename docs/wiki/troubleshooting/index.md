@@ -1,30 +1,24 @@
 ---
-title: Troubleshooting
-description: Troubleshoot UltimateTools Minecraft enchantment books, tool compatibility, Remote Loot links, and block blacklists.
-order: 1
-categoryOrder: 4
+title: "Troubleshooting"
+description: "Fix common UltimateTools book, chest link, and mining problems."
+order: 0
+categoryOrder: 5
 ---
 
-# UltimateTools troubleshooting
+# Troubleshooting
 
-## A book does not apply
+## The book doesn't apply
 
-- Confirm that the enchantment supports the target tool type.
-- Put the enchanted book on the cursor and click the tool in a normal inventory.
-- Check that the tool does not already have that enchantment.
-- Creative inventory clicks are not supported by the book application handler.
+Use a normal inventory and click a [compatible tool](../features/built-in-enchantments.md) with the book on your cursor. If the tool already has that enchant, the book won't be used.
 
-## Remote Loot does not link or deliver drops
+## Drops don't reach the chest
 
-- Confirm the held tool has `REMOTE_LOOT` and supports that enchantment.
-- Left-click a chest without sneaking; right-click does not create a link.
-- Make sure the player can interact with the chest and that the block or drop type is routable.
-- Check `Main.Sync Touch Blacklist` for blocks that should not participate in remote loot.
+Left-click a regular chest without sneaking while holding a tool with Remote Loot to link or unlink it. You must be able to interact with the chest. If drops land at the source, check for a full or missing chest or a [blacklisted block](../configuration/index.md). Mob drops need a hit from a linked melee tool and kill credit; projectiles don't route drops.
 
-## Blast skips blocks
+## Blast or Vein Miner skips blocks
 
-Blast skips air, liquids, unbreakable blocks, and entries in `Main.Blast Blacklist`. Check the list before changing it, especially if other plugins store data in block states.
+Check for protection, a nearly worn-out tool, or an unloaded chunk. Blast also skips blacklisted blocks; Vein Miner only breaks matching ore. The [enchant guide](../features/index.md) explains the rest.
 
 ## A command is denied
 
-Use `/ultimatetools` or `/uto` for help, then assign `ultimatetools.givebook` or `ultimatetools.reload` as appropriate.
+Check [commands and permissions](../getting-started/commands-and-permissions.md) for the node your permissions plugin needs.

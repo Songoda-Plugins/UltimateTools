@@ -1,21 +1,20 @@
 ---
-title: Commands and Permissions
-description: UltimateTools Minecraft commands for giving enchantment books and reloading tool enchant configuration.
+title: "Commands and Permissions"
+description: "Give UltimateTools enchantment books and reload the plugin configuration."
 order: 1
-categoryOrder: 1
 ---
 
 # Commands and permissions
 
-The command root is `/ultimatetools`, with the alias `/uto`.
+Use `/ultimatetools` or its short alias `/uto`.
 
 | Command | What it does | Permission |
 | --- | --- | --- |
-| `/ultimatetools` | Shows the help header and available commands. | None declared by the command handler. |
-| `/ultimatetools givebook <enchant>` | Gives the sender a book for a built-in enchantment. | `ultimatetools.givebook` |
-| `/ultimatetools givebook <enchant> <player>` | Gives the book to an online player. | `ultimatetools.givebook` |
-| `/ultimatetools reload` | Reloads UltimateTools configuration. | `ultimatetools.reload` |
+| `/uto` | Shows the help you can use. | None |
+| `/uto givebook <enchant>` | Gives you an enchantment book. Players only. | `ultimatetools.givebook` |
+| `/uto givebook <enchant> <player>` | Gives a book to an online player. Works from console too. | `ultimatetools.givebook` |
+| `/uto reload` | Reloads the plugin settings. | `ultimatetools.reload` |
 
-The enchantment identifiers for the shipped enchantments are `MULTI_TOOL`, `REMOTE_LOOT`, `BLAST`, and `VEIN_MINER`. Tab completion lists registered enchantment IDs.
+Use tab completion to find [enchantment IDs](../features/built-in-enchantments.md) and online player names. Enter the full player name. If their inventory is full, the book drops at their feet.
 
-For command access, assign the explicit permission nodes above through the server's permissions plugin. See [built-in enchantments](../features/built-in-enchantments.md) for the tool types each book can enchant.
+Players don't need a separate permission to apply a book or use the enchanted tool. Edit `plugins/UltimateTools/lang.yml` to change plugin messages.
