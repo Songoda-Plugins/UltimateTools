@@ -1,5 +1,6 @@
 package com.songoda.ultimatetools.enchant;
 
+import com.songoda.core.text.lang.Lang;
 import com.songoda.ultimatetools.api.enchant.ToolEnchant;
 import com.songoda.ultimatetools.api.enchant.ToolType;
 import org.jetbrains.annotations.NotNull;
@@ -18,11 +19,11 @@ public enum BuiltInEnchant implements ToolEnchant {
     BLAST("Blast", ToolType.PICKAXE, ToolType.SHOVEL),
     VEIN_MINER("Vein Miner", ToolType.PICKAXE);
 
-    private final String displayName;
+    private final String defaultDisplayName;
     private final Set<ToolType> applicableTools;
 
-    BuiltInEnchant(String displayName, ToolType first, ToolType... rest) {
-        this.displayName = displayName;
+    BuiltInEnchant(String defaultDisplayName, ToolType first, ToolType... rest) {
+        this.defaultDisplayName = defaultDisplayName;
         this.applicableTools = Collections.unmodifiableSet(EnumSet.of(first, rest));
     }
 
@@ -33,7 +34,8 @@ public enum BuiltInEnchant implements ToolEnchant {
 
     @Override
     public @NotNull String getDisplayName() {
-        return this.displayName;
+        String displayName = Lang.getString("Enchant Names." + getId(), this.defaultDisplayName);
+        return displayName.isBlank() ? this.defaultDisplayName : displayName;
     }
 
     @Override

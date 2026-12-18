@@ -20,6 +20,12 @@ Event:
     Link: "<prefix> <green>You linked your tool with this chest."
     Unlink: "<prefix> <green>You unlinked your tool with this chest."
 
+Enchant Names:
+  MULTI_TOOL: "Multi Tool"
+  REMOTE_LOOT: "Remote Loot"
+  BLAST: "Blast"
+  VEIN_MINER: "Vein Miner"
+
 Item:
   Book Name: "<!italic><yellow>Enchanted Book"
   Enchant Lore: "<!italic><gray><enchant>"
